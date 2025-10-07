@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sentiment Analysis</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif; text-align:center; padding:60px;}
+    input[type=text]{width:60%; padding:10px; font-size:16px;}
+    button{padding:10px 16px; font-size:16px;}
+    .result{margin-top:20px; font-size:20px; font-weight:600;}
+  </style>
+</head>
+<body>
+  <h1>Sentiment Analysis</h1>
+  <form action="/predict" method="post">
+    <input type="text" name="text" placeholder="Enter text here" required>
+    <br><br>
+    <button type="submit">Analyze</button>
+  </form>
+
+  {% if prediction %}
+  <div class="result" style="color:{{ color }};">
+    Result: {{ prediction }}
+  </div>
+  <div style="margin-top:8px;">Text: {{ text }}</div>
+  {% endif %}
+</body>
+</html>
